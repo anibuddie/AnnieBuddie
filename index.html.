@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a2d">
+<meta name="description" content="AniBuddie — a kinder, smarter world for pets and the people who love them.">
+<title>AniBuddie — Every Paw Has a Story</title>
+<style>
+:root{--bg:#071a2d;--panel:#102b43;--panel2:#153751;--mint:#8df4d0;--blue:#86caff;--cream:#f5f5ee;--muted:#b5c8d4;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 78% 12%,rgba(65,157,201,.18),transparent 28%),radial-gradient(circle at 8% 65%,rgba(75,218,174,.10),transparent 28%);z-index:-1}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(7,26,45,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.7px;font-size:22px}.paw{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,var(--mint),var(--blue));color:#09243a;box-shadow:0 8px 25px #64dabb35;font-size:21px}
+.links{display:flex;align-items:center;gap:28px;color:#d2e0e7;font-size:14px}.links a:hover{color:var(--mint)}.nav-cta,.btn{border:0;border-radius:999px;padding:13px 20px;background:var(--mint);color:#09243a;font-weight:800;box-shadow:0 8px 25px #64dabb24;transition:.25s}.nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 13px 30px #64dabb40}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:12px;padding:9px 12px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:36px;padding:75px 0 90px}.eyebrow{color:var(--mint);font-size:12px;font-weight:850;letter-spacing:2.4px;text-transform:uppercase}.hero h1{font-size:clamp(48px,6.5vw,78px);line-height:.99;letter-spacing:-4px;margin:20px 0}.hero h1 span{color:var(--mint)}.lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:550px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--cream);box-shadow:none}.tiny{color:#91aab9;font-size:12px;margin-top:23px}
+.scene{height:490px;position:relative;perspective:1000px;display:grid;place-items:center}.orb{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#a2ffe0,#3d9eaa 40%,#1a4561 72%);filter:blur(1px);opacity:.25;animation:float 7s ease-in-out infinite}.pet-card{position:relative;width:min(360px,85%);height:420px;border:1px solid #ffffff30;border-radius:34px;padding:24px;background:linear-gradient(145deg,#ffffff20,#ffffff08);backdrop-filter:blur(20px);box-shadow:25px 35px 75px #0008,inset 1px 1px #ffffff35;transform:rotateY(-12deg) rotateX(5deg);transition:transform .25s;overflow:hidden}.pet-card:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#7debc544;filter:blur(45px);right:-90px;top:-80px}.pet-top{display:flex;justify-content:space-between;align-items:center;color:#d4e7ec;font-size:12px;letter-spacing:1px}.status{border:1px solid #8df4d080;border-radius:99px;padding:7px 10px;color:var(--mint)}.pet-art{height:245px;display:grid;place-items:center;position:relative;z-index:1}.pet-emoji{font-size:150px;filter:drop-shadow(0 25px 15px #0006);animation:float 4s ease-in-out infinite}.pet-name{font-size:26px;font-weight:850;letter-spacing:-1px}.pet-sub{color:#b5c8d4;font-size:13px;margin-top:5px}.floating{position:absolute;z-index:3;padding:13px 16px;border-radius:17px;background:#173b54d9;border:1px solid #ffffff25;box-shadow:0 18px 35px #0005;backdrop-filter:blur(12px);font-size:13px;animation:float 5s ease-in-out infinite}.float-a{top:55px;right:0}.float-b{bottom:65px;left:0;animation-delay:-2s}.floating b{color:var(--mint);display:block;font-size:15px;margin-bottom:3px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+section{padding:95px 0}.section-head{max-width:650px;margin-bottom:42px}.section-head h2{font-size:clamp(34px,4.5vw,52px);letter-spacing:-2px;margin:13px 0}.section-head p{color:var(--muted);line-height:1.7;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{min-height:245px;padding:27px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,#17364caa,#0d263b);transform-style:preserve-3d;transition:transform .35s,border-color .35s,background .35s;position:relative;overflow:hidden}.card:hover{transform:translateY(-9px) rotateX(3deg) rotateY(-3deg);border-color:#8df4d080;background:linear-gradient(145deg,#1c465a,#102b43)}.card .ico{font-size:30px;margin-bottom:23px;display:inline-block;transform:translateZ(24px)}.card h3{font-size:21px;margin:0 0 10px;transform:translateZ(18px)}.card p{color:var(--muted);line-height:1.65;margin:0;transform:translateZ(12px);font-size:14px}.card .soon{display:inline-block;margin-top:19px;color:var(--mint);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.story-panel{min-height:390px;border-radius:30px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#25617a,#102b43 65%);display:grid;place-items:center;position:relative;overflow:hidden}.big-paw{font-size:155px;filter:drop-shadow(0 25px 25px #0007);transform:rotate(-12deg);animation:float 5s ease-in-out infinite}.ring{position:absolute;width:270px;height:270px;border:1px solid #8df4d044;border-radius:50%;transform:rotateX(65deg)}.ring.two{width:350px;height:350px;transform:rotateY(65deg)}.story-copy h2{font-size:clamp(34px,4vw,49px);letter-spacing:-2px;line-height:1.06;margin:15px 0}.story-copy p{color:var(--muted);line-height:1.8}.values{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.chip{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#d9e8ec;font-size:12px}
+.join{border:1px solid #8df4d044;border-radius:32px;padding:55px;background:linear-gradient(120deg,#123b4d,#102b43 60%,#1a4254);display:flex;justify-content:space-between;align-items:center;gap:25px;position:relative;overflow:hidden}.join:after{content:"🐾";position:absolute;font-size:180px;right:28%;opacity:.06;transform:rotate(-20deg)}.join h2{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin:12px 0}.join p{color:var(--muted);max-width:530px;line-height:1.65}
+footer{padding:35px 0 45px;border-top:1px solid var(--line);color:#91aab9;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot strong{color:var(--cream)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:translateY(0)}
+#topBtn{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#163a50;color:white;display:none;z-index:10}
+@media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:22px;background:#0a2136;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{grid-template-columns:1fr;padding-top:60px;gap:5px}.hero h1{letter-spacing:-2.5px}.scene{height:440px}.cards{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr;gap:35px}.join{padding:35px;display:block}.join .btn{margin-top:15px}}
+@media(max-width:520px){.wrap{width:min(100% - 30px,1160px)}section{padding:70px 0}.cards{grid-template-columns:1fr}.hero{min-height:auto}.scene{height:410px}.pet-card{height:370px}.pet-art{height:205px}.pet-emoji{font-size:125px}.float-a{right:-4px;top:38px}.float-b{left:-4px;bottom:45px}.story-panel{min-height:300px}.big-paw{font-size:120px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Immersive AniBuddie Store */
+.store-intro{max-width:720px}
+.store-shell{border:1px solid #8df4d044;border-radius:32px;padding:clamp(22px,4vw,42px);background:linear-gradient(145deg,#102f48,#091e32 70%);overflow:hidden;position:relative}
+.store-shell:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#28728a35,transparent 48%);pointer-events:none}
+.globe-stage{min-height:440px;display:grid;place-items:center;position:relative;perspective:1000px;isolation:isolate}
+.globe-wrap{width:min(310px,68vw);aspect-ratio:1;position:relative;transform-style:preserve-3d;animation:globeFloat 6s ease-in-out infinite;filter:drop-shadow(0 28px 28px #0008)}
+.globe{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:1px solid #b6f9ff80;background:radial-gradient(circle at 32% 26%,#8de9ed 0 2%,#247c9b 25%,#124363 61%,#071b34 100%);box-shadow:inset -30px -18px 45px #020d20b8,inset 12px 10px 30px #c0ffff50,0 0 55px #55d7df35}
+.globe:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 37% 43%,#74d69b 0 8%,transparent 8.5%),radial-gradient(ellipse at 57% 35%,#85d99d 0 11%,transparent 11.5%),radial-gradient(ellipse at 65% 62%,#5cbf8c 0 7%,transparent 7.5%),radial-gradient(ellipse at 27% 68%,#8ed9a0 0 5%,transparent 5.5%);filter:blur(1px);transform:rotate(-18deg) scale(1.2)}
+.globe:after{content:"";position:absolute;inset:-5%;border-radius:50%;background:linear-gradient(105deg,transparent 25%,#b5ffff24 42%,transparent 59%),radial-gradient(ellipse at 25% 18%,#fff8,transparent 27%);mix-blend-mode:screen}
+.globe-grid{position:absolute;inset:-2%;border-radius:50%;border:1px solid #b9f8ff55;transform:rotateY(67deg);box-shadow:0 0 0 1px #b9f8ff18}
+.globe-grid.two{transform:rotateX(67deg)}
+.orbit{position:absolute;width:125%;height:40%;border:1px solid #9ef8e66b;border-radius:50%;transform:rotate(-24deg);pointer-events:none}
+.orbit:after{content:"✦";position:absolute;right:10%;top:4%;color:var(--mint);font-size:22px;text-shadow:0 0 15px var(--mint)}
+.globe-label{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#b8d8e2;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.globe-caption{position:absolute;top:18px;text-align:center;color:#d4e7ec;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.globe-action{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap}
+.store-world{display:none;position:relative;z-index:2;animation:storeIn .65s cubic-bezier(.2,.8,.2,1) both}
+.store-world.active{display:block}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.category-tile{border:1px solid #ffffff26;border-radius:22px;background:linear-gradient(145deg,#1b4a61,#102c43);padding:22px 14px;text-align:center;color:var(--cream);transition:.3s;cursor:pointer;min-height:150px}
+.category-tile:hover{transform:translateY(-7px) rotateX(5deg);border-color:#8df4d0a8;box-shadow:0 18px 35px #0005}
+.category-tile .cat-emoji{font-size:42px;display:block;margin-bottom:12px;filter:drop-shadow(0 8px 8px #0005)}
+.category-tile strong{display:block;font-size:15px}.category-tile small{color:#b5c8d4;display:block;margin-top:5px;font-size:11px}
+.shop-back{background:transparent;color:#c9e4e8;border:1px solid #ffffff35;border-radius:99px;padding:9px 14px;margin-bottom:18px}
+.shop-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.shop-heading h3{font-size:clamp(28px,4vw,40px);letter-spacing:-1.5px;margin:6px 0}
+.shop-hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center;margin:20px 0 30px;padding:24px;border:1px solid #ffffff24;border-radius:25px;background:linear-gradient(120deg,#1a4a5b,#112b42)}
+.shop-pet{font-size:100px;text-align:center;filter:drop-shadow(0 18px 14px #0007);animation:globeFloat 4s ease-in-out infinite}
+.shop-hero p{color:#bfd1d9;line-height:1.6;margin:7px 0}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.product{border:1px solid #ffffff20;border-radius:20px;padding:17px;background:#102a40}
+.product-art{height:115px;display:grid;place-items:center;background:radial-gradient(circle,#2d6173,#14364c);border-radius:15px;font-size:58px;margin-bottom:14px}
+.product h4{margin:0 0 6px;font-size:15px}.product p{margin:0;color:#a9c0cc;font-size:12px;min-height:32px;line-height:1.4}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}
+.product-price{color:var(--mint);font-weight:850}.add-btn{border:1px solid #8df4d080;background:#8df4d014;color:var(--mint);border-radius:99px;padding:8px 12px;font-size:12px;font-weight:800}
+.cart-line{font-size:13px;color:#c6dce4;margin-top:15px}
+.store-note{font-size:12px;color:#8faebb;margin-top:20px;line-height:1.6}
+@keyframes globeFloat{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-12px) rotateY(8deg)}}
+@keyframes storeIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){.category-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.shop-hero{grid-template-columns:1fr;text-align:center}.shop-pet{font-size:85px}.globe-stage{min-height:400px}}
+@media(max-width:430px){.product-grid{grid-template-columns:1fr 1fr}.product{padding:12px}.product-art{height:90px;font-size:45px}.product-bottom{align-items:flex-start;flex-direction:column}.globe-stage{min-height:365px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="paw">🐾</span> AniBuddie</a>
+<nav class="links" id="links"><a href="#vision">Our vision</a><a href="#store">Store</a><a href="#world">Explore</a><a href="#about">About</a><a href="#join">Get involved</a></nav>
+<a class="nav-cta" href="#store">Visit the Store ↗</a><button class="menu" id="menu" aria-label="Open navigation">☰</button>
+</div></header>
+
+<main>
+<div class="wrap hero" id="home">
+<div class="reveal">
+<div class="eyebrow">A kinder world starts with a paw</div>
+<h1>Every paw<br>has a <span>story.</span></h1>
+<p class="lead">A more connected world for animals and the people who love them. Meet AniBuddie — where care, identity and companionship come together.</p>
+<div class="actions"><a class="btn" href="#vision">Discover AniBuddie <span>↗</span></a><a class="btn secondary" href="#world">Explore our vision</a></div>
+<div class="tiny">Made with care for every kind of companion. 🐾</div>
+</div>
+
+<div class="scene reveal" id="scene">
+<div class="orb"></div>
+<div class="pet-card" id="petCard">
+<div class="pet-top"><span>ANIBUDDIE • PET PROFILE</span><span class="status">● Loved</span></div>
+<div class="pet-art"><div class="pet-emoji">🐶</div></div>
+<div class="pet-name">Meet your next Buddie</div>
+<div class="pet-sub">One world. Countless little stories.</div>
+</div>
+<div class="floating float-a"><b>♡ Every life matters</b>Care without boundaries</div>
+<div class="floating float-b"><b>✦ A bond that lasts</b>More than a pet. Family.</div>
+</div>
+</div>
+
+<section id="vision"><div class="wrap reveal">
+<div class="section-head">
+<div class="eyebrow">The AniBuddie vision</div>
+<h2>More than a platform.<br>A promise to every paw.</h2>
+<p>We imagine a future where every animal can be recognised, cared for and connected — and every human has a simpler way to be there for them.</p>
+</div>
+<div class="cards">
+<article class="card"><span class="ico">🪪</span><h3>Every pet, their own identity</h3><p>A digital home for a pet's important details, memories and milestones — designed to make their story easier to carry.</p><span class="soon">Our vision</span></article>
+<article class="card"><span class="ico">🤝</span><h3>People who care, connected</h3><p>Bring animal lovers and responsible caregivers closer through a community built around kindness and trust.</p><span class="soon">Our vision</span></article>
+<article class="card"><span class="ico">🩺</span><h3>Care that feels closer</h3><p>Make useful animal-care information and future support services easier to discover and access.</p><span class="soon">Our vision</span></article>
+</div>
+</div></section>
+
+<section id="store">
+<div class="wrap reveal">
+<div class="section-head store-intro">
+<div class="eyebrow">The AniBuddie Store</div>
+<h2>Step into a little world made for them.</h2>
+<p>Travel into our 3D-inspired planet and explore thoughtful finds for every kind of buddie — from playful toys to everyday essentials.</p>
+</div>
+
+<div class="store-shell">
+<div class="globe-stage" id="globeStage">
+<div class="globe-wrap" aria-label="Animated 3D-style planet">
+<div class="globe"><div class="globe-grid"></div><div class="globe-grid two"></div></div>
+<div class="orbit"></div>
+</div>
+<div class="globe-caption">One planet. A world of happy paws.</div>
+<div class="globe-label">AniBuddie • Pet planet</div>
+<button class="btn globe-action" id="enterStore">Enter the world ↗</button>
+</div>
+
+<div class="store-world" id="storeWorld">
+<div class="shop-heading">
+<div><div class="eyebrow">Choose your world</div><h3>What does your buddie need?</h3></div>
+<button class="shop-back" id="backToGlobe">← Back to planet</button>
+</div>
+
+<div class="category-grid">
+<button class="category-tile" data-category="clothes"><span class="cat-emoji">🧥</span><strong>Clothes</strong><small>Little looks, big style</small></button>
+<button class="category-tile" data-category="food"><span class="cat-emoji">🥣</span><strong>Food</strong><small>Everyday nourishment</small></button>
+<button class="category-tile" data-category="toys"><span class="cat-emoji">🧸</span><strong>Toys</strong><small>Play more, wag more</small></button>
+<button class="category-tile" data-category="gifts"><span class="cat-emoji">🎁</span><strong>Gifts</strong><small>Little joys for them</small></button>
+</div>
+
+<div class="cart-line" id="cartLine">Your bag: 0 items</div>
+<div class="store-note">Store preview: sample products and prices are illustrative. Real product listings, stock, shipping and secure checkout must be connected before accepting orders.</div>
+</div>
+
+<div class="store-world" id="categoryWorld">
+<button class="shop-back" id="backToCategories">← All store categories</button>
+<div class="shop-heading">
+<div><div class="eyebrow" id="categoryEyebrow">Made for your buddie</div><h3 id="categoryTitle">Clothes for every character</h3></div>
+<div class="cart-line" id="categoryCartLine">Your bag: 0 items</div>
+</div>
+
+<div class="shop-hero">
+<div class="shop-pet" id="shopPet">🐶🧢</div>
+<div><div class="eyebrow">Meet the collection</div><h3 id="shopHeroTitle">Too cute to stay indoors.</h3><p id="shopHeroText">Comfy, playful picks for pets with personality. Find a look that feels like them.</p></div>
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+<div class="store-note">Add-to-bag works as a front-end demo in this browser. Payment processing and order fulfilment are not connected yet.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="world"><div class="wrap story reveal">
+<div class="story-panel"><div class="ring"></div><div class="ring two"></div><div class="big-paw">🐾</div></div>
+<div class="story-copy">
+<div class="eyebrow">A bond beyond words</div>
+<h2>Because love should never need a language.</h2>
+<p>From a playful puppy to a rescued soul, every animal deserves to be seen as an individual. AniBuddie is being shaped around that simple belief.</p>
+<p>Our ambition is global: a welcoming space for all animals, all caring people and all the stories that bring them together.</p>
+<div class="values"><span class="chip">❤️ Compassion first</span><span class="chip">🌍 Open to all</span><span class="chip">🔒 Trust & care</span></div>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap reveal">
+<div class="section-head">
+<div class="eyebrow">Hello, we're AniBuddie</div>
+<h2>Small paws. Big place in our world.</h2>
+<p>AniBuddie is an idea growing into a platform — built on the belief that the bond between animals and humans deserves better tools, more visibility and a community that cares.</p>
+</div>
+</div></section>
+
+<section id="join"><div class="wrap reveal">
+<div class="join">
+<div>
+<div class="eyebrow">The journey starts together</div>
+<h2>Be part of the AniBuddie story.</h2>
+<p>Have an idea, want to collaborate, or simply believe in a kinder world for animals? We'd love to hear from you.</p>
+</div>
+<a class="btn" href="mailto:hello@anibuddie.com?subject=Hello%20AniBuddie">Say hello ↗</a>
+</div>
+</div></section>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div><strong>🐾 AniBuddie</strong><br>Where every paw has a story.</div>
+<div>© <span id="year"></span> AniBuddie. Made with care.</div>
+<div class="founder-contact"><strong>Created by Alex</strong><br><a href="mailto:hello@anibuddie.com">hello@anibuddie.com</a> · <a href="https://www.instagram.com/anibuddie/" target="_blank" rel="noopener">@anibuddie on Instagram</a></div>
+<div><a href="#home">Back to top ↑</a></div>
+</div>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">↑</button>
+<script>
+/* MOBILE NAVIGATION */
+const menu = document.getElementById('menu');
+const links = document.getElementById('links');
+
+menu.addEventListener('click', () => {
+  links.classList.toggle('open');
+});
+
+links.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    links.classList.remove('open');
+  });
+});
+
+/* CURRENT YEAR */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* SCROLL ANIMATIONS */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+/* BACK TO TOP */
+const topBtn = document.getElementById('topBtn');
+
+window.addEventListener('scroll', () => {
+  topBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
+});
+
+topBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* STORE ELEMENTS */
+const enterStore = document.getElementById('enterStore');
+const globeStage = document.getElementById('globeStage');
+const storeWorld = document.getElementById('storeWorld');
+const categoryWorld = document.getElementById('categoryWorld');
+const productGrid = document.getElementById('productGrid');
+const cartLine = document.getElementById('cartLine');
+const categoryCartLine = document.getElementById('categoryCartLine');
+
+let bag = [];
+
+/* SAMPLE PRODUCT CATALOGUE */
+const catalogue = {
+  clothes: {
+    title: 'Clothes for every character',
+    eyebrow: 'Style your little sidekick',
+    pet: '🐶🧢',
+    hero: 'Too cute to stay indoors.',
+    text: 'Comfy, playful picks for pets with personality. Find a look that feels like them.',
+    items: [
+      ['Cloud-soft hoodie', 'A cosy layer for breezy walks.', '🧥', '₹799'],
+      ['Little explorer bandana', 'A bright finishing touch.', '🧣', '₹299'],
+      ['Paw-print raincoat', 'A cheerful cover for rainy days.', '🌧️', '₹999']
+    ]
+  },
+
+  food: {
+    title: 'Tasty moments start here',
+    eyebrow: 'Nourish with care',
+    pet: '🐱🥣',
+    hero: 'Happy tummies. Happier tails.',
+    text: 'Explore the idea of a thoughtful food corner for everyday feeding and treats.',
+    items: [
+      ['Crunchy bites', 'A sample everyday snack listing.', '🦴', '₹249'],
+      ['Wholesome meal bowl', 'A sample meal listing for the store concept.', '🥣', '₹499'],
+      ['Little treat jar', 'A sample reward-time treat listing.', '🍪', '₹199']
+    ]
+  },
+
+  toys: {
+    title: 'Let the fun begin',
+    eyebrow: 'Play is serious joy',
+    pet: '🐕🎾',
+    hero: 'More play. More tail wags.',
+    text: 'Discover playful ideas for curious paws, clever noses and energetic days.',
+    items: [
+      ['Bouncy ball', 'A classic playtime favourite.', '🎾', '₹199'],
+      ['Plush cuddle buddy', 'A soft companion for quiet time.', '🧸', '₹499'],
+      ['Puzzle feeder toy', 'Turn snack time into playtime.', '🧩', '₹649']
+    ]
+  },
+
+  gifts: {
+    title: 'Gifts with a little extra love',
+    eyebrow: 'Make their day',
+    pet: '🐰🎀',
+    hero: 'Because they deserve a surprise.',
+    text: 'Celebrate gotcha days, birthdays and the everyday moments worth remembering.',
+    items: [
+      ['Birthday box', 'A sample celebration bundle.', '🎂', '₹899'],
+      ['Paw keepsake frame', 'A sweet place for a favourite memory.', '🖼️', '₹599'],
+      ['Welcome-home hamper', 'A thoughtful starter gift idea.', '🎁', '₹1,199']
+    ]
+  }
+};
+
+/* STORE SCREEN NAVIGATION */
+function showStore(screen) {
+  globeStage.style.display = 'none';
+  storeWorld.classList.remove('active');
+  categoryWorld.classList.remove('active');
+
+  if (screen === 'categories') {
+    storeWorld.classList.add('active');
+  }
+
+  if (screen === 'globe') {
+    globeStage.style.display = 'grid';
+  }
+}
+
+/* SHOPPING BAG */
+function updateBag() {
+  const count = bag.reduce((total, item) => total + item.qty, 0);
+  const total = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  const bagText =
+    `Your bag: ${count} item${count === 1 ? '' : 's'} · ₹${total.toLocaleString('en-IN')}`;
+
+  cartLine.textContent = bagText;
+  categoryCartLine.textContent = bagText;
+}
+
+/* ENTER STORE */
+enterStore.addEventListener('click', () => {
+  showStore('categories');
+});
+
+/* BACK TO PLANET */
+document.getElementById('backToGlobe').addEventListener('click', () => {
+  showStore('globe');
+});
+
+/* BACK TO CATEGORIES */
+document.getElementById('backToCategories').addEventListener('click', () => {
+  showStore('categories');
+});
+
+/* OPEN CATEGORY AND DISPLAY PRODUCTS */
+document.querySelectorAll('.category-tile').forEach(tile => {
+  tile.addEventListener('click', () => {
+    const key = tile.dataset.category;
+    const data = catalogue[key];
+
+    if (!data) return;
+
+    storeWorld.classList.remove('active');
+    categoryWorld.classList.add('active');
+
+    document.getElementById('categoryTitle').textContent = data.title;
+    document.getElementById('categoryEyebrow').textContent = data.eyebrow;
+    document.getElementById('shopPet').textContent = data.pet;
+    document.getElementById('shopHeroTitle').textContent = data.hero;
+    document.getElementById('shopHeroText').textContent = data.text;
+
+    productGrid.innerHTML = '';
+
+    data.items.forEach(item => {
+      const price = Number(item[3].replace(/[₹,]/g, ''));
+
+      const card = document.createElement('article');
+      card.className = 'product';
+
+      card.innerHTML = `
+        <div class="product-art">${item[2]}</div>
+        <h4>${item[0]}</h4>
+        <p>${item[1]}</p>
+        <div class="product-bottom">
+          <span class="product-price">${item[3]}</span>
+          <button class="add-btn" type="button">Add to bag +</button>
+        </div>
+      `;
+
+      const addButton = card.querySelector('button');
+
+      addButton.addEventListener('click', () => {
+        const existing = bag.find(product => product.name === item[0]);
+
+        if (existing) {
+          existing.qty++;
+        } else {
+          bag.push({
+            name: item[0],
+            price: price,
+            qty: 1
+          });
+        }
+
+        updateBag();
+        addButton.textContent = 'Added ✓';
+
+        setTimeout(() => {
+          addButton.textContent = 'Add to bag +';
+        }, 1000);
+      });
+
+      productGrid.appendChild(card);
+    });
+
+    updateBag();
+  });
+});
+
+/* INTERACTIVE PET PROFILE CARD */
+const scene = document.getElementById('scene');
+const petCard = document.getElementById('petCard');
+
+if (window.matchMedia('(pointer:fine)').matches) {
+  scene.addEventListener('mousemove', event => {
+    const rect = scene.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    petCard.style.transform =
+      `rotateY(${x * 22 - 5}deg) rotateX(${-y * 13 + 3}deg) translateY(-4px)`;
+  });
+
+  scene.addEventListener('mouseleave', () => {
+    petCard.style.transform = 'rotateY(-12deg) rotateX(5deg)';
+  });
+}
+</script>
+
+</body>
+</html>
