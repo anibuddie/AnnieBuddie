@@ -69,6 +69,58 @@ footer{padding:35px 0 45px;border-top:1px solid var(--line);color:#91aab9;font-s
 @keyframes storeIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px){.category-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.shop-hero{grid-template-columns:1fr;text-align:center}.shop-pet{font-size:85px}.globe-stage{min-height:400px}}
 @media(max-width:430px){.product-grid{grid-template-columns:1fr 1fr}.product{padding:12px}.product-art{height:90px;font-size:45px}.product-bottom{align-items:flex-start;flex-direction:column}.globe-stage{min-height:365px}}
+
+
+/* ANIBUDDIE SOFT PET-LOVER THEME */
+:root{
+ --bg:#fff8ef;--panel:#fffdf8;--panel2:#edf5e9;--mint:#f58220;--blue:#dcebd7;
+ --cream:#244333;--muted:#68786d;--line:rgba(36,67,51,.14)
+}
+body{background:#fff8ef;color:#244333}
+body:before{background:radial-gradient(circle at 78% 12%,rgba(245,130,32,.10),transparent 28%),radial-gradient(circle at 8% 65%,rgba(135,177,129,.13),transparent 28%)}
+header{background:rgba(255,250,242,.91);border-bottom:1px solid rgba(36,67,51,.12)}
+.links{color:#42594a}.links a:hover{color:#e87517}
+.paw{background:linear-gradient(145deg,#dcebd7,#ffdfc2);color:#245039;box-shadow:0 8px 25px #a9c99b35}
+.nav-cta,.btn{background:#f58220;color:white;box-shadow:0 8px 25px #f5822024}
+.nav-cta:hover,.btn:hover{box-shadow:0 13px 30px #f5822040}
+.btn.secondary{color:#244333;border-color:rgba(36,67,51,.22)}
+.eyebrow{color:#39734d}.hero h1 span{color:#f58220}.lead,.section-head p,.story-copy p,.join p{color:#68786d}
+.tiny{color:#718276}
+.orb{background:radial-gradient(circle at 35% 28%,#ffe0bd,#a9d0a4 40%,#e8b88e 72%);opacity:.34}
+.pet-card{background:linear-gradient(145deg,#fffdf8,#edf5e9);border-color:#ffffff;box-shadow:15px 25px 55px #8b765333,inset 1px 1px #fff;}
+.pet-top{color:#53695a}.status{border-color:#a9c99b;color:#39734d}
+.pet-sub{color:#68786d}.floating{background:#fffdf5e8;border-color:#ffffff;color:#53695a;box-shadow:0 12px 30px #8b765322}.floating b{color:#39734d}
+.card{border-color:rgba(36,67,51,.12);background:linear-gradient(145deg,#fffdf8,#edf5e9);box-shadow:0 10px 30px #8b765315}
+.card:hover{border-color:#a9c99b;background:linear-gradient(145deg,#fff7eb,#eaf4e6)}
+.card p{color:#68786d}.card .soon{color:#e87517}
+.story-panel{border-color:#e5eddf;background:radial-gradient(circle at 50% 40%,#d8ead0,#f8e7d7 65%)}
+.ring{border-color:#6caa7844}.chip{border-color:rgba(36,67,51,.15);color:#42594a}
+.join{border-color:#d8e7d0;background:linear-gradient(120deg,#edf5e9,#fff4e7 60%,#f8e6d5)}
+footer{border-color:rgba(36,67,51,.14);color:#718276}footer .foot strong{color:#244333}
+#topBtn{border-color:#d7e5d1;background:#39734d;color:white;box-shadow:0 8px 20px #39734d25}
+.store-shell{border-color:#dcebd7;background:linear-gradient(145deg,#fffdf8,#f2f7ed 70%)}
+.store-shell:before{background:radial-gradient(circle at 50% 35%,#f9d9bd55,transparent 48%)}
+.store-note{color:#718276}.shop-heading h3,.shop-hero h3{color:#244333}
+.product{border-color:#e4eadf;background:#fffdf8;box-shadow:0 8px 22px #8b765315}
+.product-art{background:radial-gradient(circle,#fbe3c9,#eaf2e5);color:#244333}
+.product p{color:#68786d}.product-price{color:#39734d}
+.add-btn{border-color:#a9c99b;background:#edf5e9;color:#39734d}
+.shop-back{color:#39734d;border-color:#cbdcc4}
+.category-tile{background:#fffdf8;border-color:#e4eadf;color:#244333}
+.category-tile:hover{background:#edf5e9;border-color:#a9c99b}
+.shop-hero{background:#edf5e9;border-color:#dcebd7}
+.globe-caption,.globe-label{color:#42594a}
+@media(max-width:800px){.links{background:#fffaf2;border-color:#e4eadf}.links a{color:#42594a}}
+
+/* Small, friendly pet reactions: subtle, quick and never block navigation. */
+.pet-card,.pet-emoji,.shop-pet,.cat-emoji,.product-art,.big-paw,.story-panel .big-paw,.card .ico{transform-origin:50% 80%}
+.pet-card.pet-tapped .pet-emoji,.pet-emoji.pet-tapped,.shop-pet.pet-tapped,.cat-emoji.pet-tapped,.product-art.pet-tapped,.big-paw.pet-tapped,.card .ico.pet-tapped{animation:softPetHello .62s ease}
+@keyframes softPetHello{0%,100%{transform:translateY(0) scale(1) rotate(0)}28%{transform:translateY(-5px) scale(1.045) rotate(-2deg)}55%{transform:translateY(1px) scale(1.015) rotate(1deg)}78%{transform:translateY(-2px) scale(1.02)}}
+.paw-spark{position:fixed;z-index:1000;pointer-events:none;font-size:15px;line-height:1;animation:pawFloat .58s ease-out forwards;filter:drop-shadow(0 2px 2px #8b765322)}
+@keyframes pawFloat{0%{opacity:0;transform:translate(-50%,-35%) scale(.55)}25%{opacity:.9}100%{opacity:0;transform:translate(-50%,-125%) scale(1.08)}}
+.pet-card,.category-tile,.product,.card,.pet-art,.shop-pet,.product-art{ -webkit-tap-highlight-color:transparent }
+@media(prefers-reduced-motion:reduce){.pet-card.pet-tapped .pet-emoji,.pet-emoji.pet-tapped,.shop-pet.pet-tapped,.cat-emoji.pet-tapped,.product-art.pet-tapped,.big-paw.pet-tapped,.card .ico.pet-tapped,.paw-spark{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -445,6 +497,60 @@ if (window.matchMedia('(pointer:fine)').matches) {
     petCard.style.transform = 'rotateY(-12deg) rotateX(5deg)';
   });
 }
+
+
+/* GENTLE ANIBUDDIE PET INTERACTIONS */
+(function(){
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const petTargets = '.pet-card, .pet-emoji, .shop-pet, .cat-emoji, .product-art, .big-paw, .card .ico';
+  let lastSpark = 0;
+
+  function reactToPet(target){
+    if(!target || reduced) return;
+    target.classList.remove('pet-tapped');
+    void target.offsetWidth;
+    target.classList.add('pet-tapped');
+    window.setTimeout(()=>target.classList.remove('pet-tapped'),700);
+  }
+
+  function addTinyPaw(x,y){
+    if(reduced) return;
+    const now=Date.now();
+    if(now-lastSpark<120) return;
+    lastSpark=now;
+    const paw=document.createElement('span');
+    paw.className='paw-spark';
+    paw.setAttribute('aria-hidden','true');
+    paw.textContent='🐾';
+    paw.style.left=x+'px';
+    paw.style.top=y+'px';
+    document.body.appendChild(paw);
+    window.setTimeout(()=>paw.remove(),650);
+  }
+
+  document.addEventListener('click',function(event){
+    const pet=event.target.closest(petTargets);
+    if(pet) reactToPet(pet);
+
+    const interactive=event.target.closest('a,button,[role="button"],.card,.product,.category-tile');
+    if(interactive){
+      const rect=interactive.getBoundingClientRect();
+      addTinyPaw(event.clientX || rect.left+rect.width/2,event.clientY || rect.top+rect.height/2);
+    }
+  },{passive:true});
+
+  /* Give the featured puppy a gentle hello when tapped anywhere on its card. */
+  const featured=document.getElementById('petCard');
+  if(featured){
+    featured.setAttribute('tabindex','0');
+    featured.setAttribute('role','button');
+    featured.setAttribute('aria-label','Say hello to the AniBuddie pet');
+    featured.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();reactToPet(featured);}
+    });
+  }
+})();
+
 </script>
 
 </body>
